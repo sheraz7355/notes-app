@@ -5,7 +5,7 @@ use core\validator;
 
 $db = App::resolve(Database::class);
 
-$current_user = 2;
+$current_user = $_SESSION['user']['user_id'];
 
 // Find the corresponding note
 $note = $db->query("SELECT * FROM notes WHERE id = ?", [$_POST['id']])->findorfail();

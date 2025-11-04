@@ -14,7 +14,7 @@ function dd($data){
 }
 
 function abort($code=Response::NOT_FOUND){
-    http_response_code(($code));
+    http_response_code($code);
       view("views/" . $code . ".php");
     exit;
     
@@ -43,6 +43,10 @@ function old($key, $default = ''){
     return core\Session::get('old')[$key] ?? $default;
 }
 
-
+function auth_user(){
+    if(!isset($_SESSION['user'])){
+        return redirect('/login');
+    }
+}
 
 ?>

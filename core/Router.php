@@ -52,11 +52,7 @@ class Router {
     }
 
     public function route($uri , $method){
-        dd([
-    'uri_from_browser' => $uri,
-    'method' => $method,
-    'routes' => $this->routes
-]);
+       
 
         foreach ($this->routes as $route){
             if($route['uri'] === $uri && $route['method'] === strtoupper($method)){
@@ -68,7 +64,7 @@ class Router {
 } 
 protected function abort($code=404){
      http_response_code(($code));
-      view("views/" . $code . ".php");
+      view("http/controller/errors/" . $code . ".php");
     exit;
 }
 

@@ -15,9 +15,10 @@ class Authenticator {
 // if returns true means user already existed and if false we should register new one 
 if($user){
      if(password_verify($password,$user['password'])){
-        $this->login(
-            ['email'=>$email]
-        );
+        $this->login([
+            'email' => $email,
+            'user_id' => $user['user_id']
+        ]);
          return true;
     }
 }
@@ -38,8 +39,7 @@ public function logout(){
     // Clear all session data
             Session::destroy();
            // Destroy the session
-           
-
+            session_regenerate_id(true);
 }
 
       

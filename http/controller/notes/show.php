@@ -5,7 +5,7 @@ use core\Database;
 $db = App::resolve(Database::class);
 
 
-$currentUser = 2; // this should come from session or auth system
+$currentUser = $_SESSION['user']['user_id']; // this should come from session or auth system
 
 
  

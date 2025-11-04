@@ -16,7 +16,7 @@ $error = [];
     }
 
     $body = $_POST['body'];
-    $current_user = 2;
+    $current_user = $_SESSION['user']['user_id'];
     $db->query("INSERT INTO notes (body, user_id) VALUES (:body, :user_id)", [
         'body' => $body,
         'user_id' => $current_user

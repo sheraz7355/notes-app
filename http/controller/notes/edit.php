@@ -7,7 +7,7 @@ $db = App::resolve(Database::class);
 
 $note = $db->query("SELECT * FROM notes WHERE id = ?", [$_GET['id']])->findorfail();
 
-$current_user = 2;
+$current_user = $_SESSION['user']['user_id'];
 
 authorize($current_user === $note['user_id']);
 
