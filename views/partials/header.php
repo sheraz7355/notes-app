@@ -31,9 +31,15 @@
      
     </ul>
     <?php if((urlis('/notes')) ?? false): ?>
-    <div class="form-inline my-2 my-lg-0 custom-search-form" >
-      <input class="form-control mr-sm-2" id="search-notes" type="text" placeholder="Search-notes..." aria-label="Search">
-    </div> 
+    <div class="form-inline my-2 my-lg-0 custom-search-form" style="position: relative;">
+  <input class="form-control mr-sm-2" id="search" type="text" placeholder="Search notes..." aria-label="Search" autocomplete="off">
+  <div id="searchDropdown" class="dropdown-menu" 
+       style="display:none; position:absolute; top:100%; left:0; max-height:300px; overflow-y:auto;"></div>
+</div>
+
+</div>
+
+
     <?php endif; ?>
     <?php if(isset($_SESSION['user']) && !empty($_SESSION['user']['email']) ): ?>
           <a href="/logout" class="btn btn-outline-dark text-white ml-1">Logout</a>

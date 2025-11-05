@@ -13,7 +13,7 @@ $router->get('/about','/about.php');
 
 
 $router->get('/notes' , '/notes/index.php')->only('auth');
-$router->get('/show' , '/notes/show.php')->only('auth');
+$router->get('/notes/show' , '/notes/show.php')->only('auth');
 $router->get('/notes/create' , '/notes/create.php')->only('auth');
 $router->get('/notes/edit','/notes/edit.php')->only('auth');
 

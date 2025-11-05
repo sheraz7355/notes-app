@@ -35,6 +35,8 @@ public function login($user){
     session_regenerate_id(true);
 }   
 
+
+
 public function logout(){
     // Clear all session data
             Session::destroy();

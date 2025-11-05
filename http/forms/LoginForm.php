@@ -14,8 +14,8 @@ class LoginForm {
     $this->errors['email'] = "Email is invalid";
      }
 
-    if(!Validator::string($attributes['password'],5,15)){
-          $this->errors['password'] = "password should between 5 and 15 characters";
+    if(!Validator::string($attributes['password'],4,15)){
+          $this->errors['password'] = "password should between 4 and 15 characters";
          
         }
 
